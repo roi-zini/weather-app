@@ -67,21 +67,26 @@ The codebase follows a **feature-based architecture** to isolate mapping logic, 
 
 ```text
 src/
-├── assets/          # Static assets (icons, markers, custom SVGs)
-├── components/      # Reusable layout and UI components
-│   ├── layout/      # AppLayout, Sidebar
-│   └── ui/          # SearchBar, Button, Card
-├── features/        # Domain-driven features
-│   ├── map/         # Map viewports, spatial layers, vector rendering
-│   ├── search/      # Location search and geocoding services
-│   ├── analytics/   # (Phase 2) Timeseries & meteorological graphs
-│   └── alerts/      # (Phase 2) Polygon-based threshold & alert systems
-├── services/        # External API connectors and data streaming
-├── store/           # Global state management for cross-feature sharing
-├── types/           # Shared TypeScript interfaces (GeoJSON, API models)
-├── utils/           # Coordinate transformations and formatters
-├── App.tsx          # Root layout orchestrator
-└── main.tsx         # Vite entry point
+├── assets/            # Static assets (icons, markers, custom SVGs)
+├── components/        # Reusable layout and UI components
+│   └── layout/        # AppLayout.tsx (CSS Grid layout orchestrator)
+├── features/          # Domain-driven features
+│   ├── map/           # OpenLayers modular spatial feature
+│   │   ├── hooks/     # Modular map lifecycle & interaction hooks
+│   │   │   ├── useMapInstance.ts
+│   │   │   ├── useBaseLayers.ts (or useWmtsLayer.ts)
+│   │   │   └── useVectorDraw.ts
+│   │   ├── MapContainer.tsx # Central map orchestrator component
+│   │   └── index.ts       # Public feature exports (barrel file)
+│   ├── search/        # Location search and geocoding services
+│   ├── analytics/     # (Phase 2) Timeseries & meteorological graphs
+│   └── alerts/        # (Phase 2) Polygon-based threshold & alert systems
+├── services/          # External API connectors and data streaming
+├── store/             # Global state management for cross-feature sharing
+├── types/             # Shared TypeScript interfaces (GeoJSON, API models)
+├── utils/             # Coordinate transformations and formatters
+├── App.tsx            # Root layout orchestrator wiring layout & features
+└── main.tsx           # Vite entry point
 ```
 
 ---
