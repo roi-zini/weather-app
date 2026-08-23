@@ -23,14 +23,13 @@ RUN npm run build
 # ==========================================
 # STAGE 2: Production Server (UBI 10 Nginx 1.26)
 # ==========================================
-# Use the official Red Hat UBI 10 Nginx 1.26 image
 FROM registry.access.redhat.com/ubi10/nginx-126
 
-# Copy the static assets from the builder stage into the UBI Nginx web root
+# Copy your custom Nginx configuration, overwriting the default
+COPY nginx.conf /etc/nginx/nginx.conf
+
+# Copy the compiled static assets
 COPY --from=builder /opt/app-root/src/dist /opt/app-root/src
 
-# Expose the non-privileged port (UBI runs Nginx rootless by default)
 EXPOSE 8080
-
-# The UBI Nginx image automatically starts the daemon in the foreground
 CMD ["nginx", "-g", "daemon off;"]
