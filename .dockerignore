@@ -1,0 +1,50 @@
+# ==========================================
+# 1. Dependencies (Crucial for npm ci)
+# ==========================================
+# Force the UBI builder to download fresh dependencies from the lockfile
+node_modules/
+.pnpm-store/
+
+# ==========================================
+# 2. Vite Build Outputs
+# ==========================================
+# Prevent your local builds from overwriting the container's fresh build
+dist/
+dist-ssr/
+build/
+
+# ==========================================
+# 3. Environment Secrets
+# ==========================================
+# Never bake local Vite variables into the UBI image
+.env
+.env.local
+.env.*.local
+
+# ==========================================
+# 4. OS and IDE Artifacts
+# ==========================================
+# Block macOS artifacts and local editor configs
+.DS_Store
+.vscode/
+.idea/
+
+# ==========================================
+# 5. Logs and Caches
+# ==========================================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.eslintcache
+
+# ==========================================
+# 6. Infrastructure as Code (Security)
+# ==========================================
+# Keep OpenShift, Terraform, or Helm configs out of the React container
+.terraform/
+*.tfstate
+*.tfvars
+helm/
+ansible/
+k8s/
